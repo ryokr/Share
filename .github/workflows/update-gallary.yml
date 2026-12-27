@@ -1,32 +1,26 @@
-name: Auto Generate README Gallery
-
-permissions:
-  contents: write
-  pull-requests: write
+name: Update README Gallery
 
 on:
   push:
-    branches: ["main"]
+    branches: [main]
+    paths:
+      - '**.png'
+      - '**.jpg'
+      - '**.jpeg'
+      - '**.gif'
+      - '**.webp'
+      - '**.svg'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  generate-readme:
-    runs-on: windows-latest
-
+  gallery:
+    runs-on: ubuntu-latest
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v6
-
-      - name: Run PowerShell script
-        shell: pwsh
-        run: |
-          ./up.ps1
-
-      - name: Commit and push if changed
-        run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
-
-          git add README.md
-          git diff --cached --quiet || git commit -m "Auto update README gallery"
-          git push
+    - uses: actions/checkout@v4
+    - uses: ryokr/gallery@v4
+      with:
+        scan_dir: '.' 
+        columns: '3'
